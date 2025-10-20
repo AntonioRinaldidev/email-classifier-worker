@@ -39,21 +39,54 @@ cd email-classifier-worker
 npm install
 ```
 
-3. **Login to Cloudflare**
+3. **Install Cloudflare Workers types**
+```bash
+npm install -D @cloudflare/workers-types
+```
+
+4. **Generate Cloudflare types**
+```bash
+npm run cf-typegen
+```
+This will create `worker-configuration.d.ts` with proper type definitions for Workers AI.
+
+5. **Login to Cloudflare**
 ```bash
 npx wrangler login
 ```
 
-4. **Update wrangler.jsonc**
+6. **Configure wrangler.json**
 
-Edit `wrangler.jsonc` and update the `name` field:
+The `wrangler.json` is already configured with the AI binding:
 ```json
 {
   "name": "your-worker-name",
-  ...
+  "main": "src/index.ts",
+  "compatibility_date": "2024-01-01",
+  "observability": {
+    "enabled": true
+  },
+  "ai": {
+    "binding": "AI"
+  }
 }
 ```
 
+**Important**: Update the `name` field to something unique for your deployment.
+
+7. **Verify TypeScript configuration**
+
+The `tsconfig.json` should include Cloudflare Workers types:
+```json
+{
+  "compilerOptions": {
+    "types": ["@cloudflare/workers-types"],
+    ...
+  }
+}
+```
+
+This is already configured in the repository.
 
 
 ## 🚀 Deployment
@@ -187,7 +220,23 @@ sudo apt update && sudo apt install ca-certificates
 # macOS
 brew install ca-certificates
 ```
+### TypeScript Errors
 
+If you see TypeScript errors like "Cannot find name 'Request'" or "Cannot find name 'Ai'":
+
+1. **Regenerate types:**
+```bash
+npm run cf-typegen
+```
+
+2. **Verify Cloudflare Workers types are installed:**
+```bash
+npm list @cloudflare/workers-types
+```
+
+3. **Restart your IDE/editor** to pick up the new type definitions
+
+	 
 ### Rate Limiting
 If you hit the free tier limit, upgrade to a paid plan or optimize your usage:
 - Use Llama 3.2-1B for cheaper classification
