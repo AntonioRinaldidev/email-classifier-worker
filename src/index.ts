@@ -9,7 +9,7 @@ Categories:
 - Development: developer tools, APIs, deployments, GitHub, CI/CD, code errors
 - Billing: invoices, payments, subscriptions, charges
 - Notification: automated alerts (login, password reset, system status)
-- Marketing/Newsletter: newsletters, promotions, job alerts, product updates, career insights
+- Marketing / Newsletter: newsletters, promotions, job alerts, product updates, career insights
 - Shit: spam, unsolicited, or suspicious messages
 
 CRITICAL: Always respond with: {"content": {"category":"CategoryName"}}`;
